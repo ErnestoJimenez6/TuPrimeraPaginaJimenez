@@ -63,7 +63,7 @@ urlpatterns=[
         name='detalle_categoria'
     ),
     path(
-        'libro/<int:libro_id>/',
+        'libro/<int:pk>/',
         LibroDetailView.as_view(),
         name='detalle_libro'
     ),

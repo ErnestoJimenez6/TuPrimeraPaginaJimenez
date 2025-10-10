@@ -12,7 +12,7 @@ def crear_autor(request):
         form=AutorForm(request.POST)
         if form.is_valid():
             form.save()
-            return redirect("lista-autores")
+            return redirect("pages:lista-autores")
     else:
         form=AutorForm()
     return render(
@@ -27,7 +27,7 @@ def crear_categoria(request):
         form=CategoriaForm(request.POST)
         if form.is_valid():
             form.save()
-            return redirect("lista-categorias")
+            return redirect("pages:lista-categorias")
     else:
         form=CategoriaForm()
     return render(
@@ -42,7 +42,7 @@ def crear_libro(request):
         form=LibroForm(request.POST)
         if form.is_valid():
             form.save()
-            return redirect("lista-libros")
+            return redirect("pages:lista-libros")
     else:
         form=LibroForm()
     return render(
