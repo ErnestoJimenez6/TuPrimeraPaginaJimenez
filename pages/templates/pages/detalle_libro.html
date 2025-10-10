@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="container my-4">
+        <div class="card shadow">
+            <div class="card-body">
+                <h2 class="card-title">{{ libro.titulo }}</h2>
+                
+                <p class="card-text">
+                    <strong>Autor:</strong> 
+                    <a href="{% url 'pages:detalle_autor' libro.autor.id %}">{{ libro.autor }}</a>
+                </p>
+                
+                {% if libro.categoria %}
+                    <p class="card-text">
+                        <strong>Categoría:</strong> 
+                        <a href="{% url 'pages:detalle_categoria' libro.categoria.id %}">{{ libro.categoria }}</a>
+                    </p>
+                {% endif %}
+                
+                {% if libro.fecha_publicacion %}
+                    <p class="card-text"><strong>Publicado:</strong> {{ libro.fecha_publicacion }}</p>
+                {% endif %}
+                
+                {% if libro.sinopsis %}
+                    <p class="card-text"><strong>Sinopsis:</strong> {{ libro.sinopsis }}</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,80 @@
+from django.urls import path
+from .views import(
+    crear_autor,
+    crear_categoria,
+    crear_libro,
+    lista_autores,
+    lista_categorias,
+    LibroListView,
+    buscar_libro,
+    detalle_autor,
+    detalle_categoria,
+    LibroDetailView,
+    LibroUpdateView,
+    LibroDeleteView
+)
+
+app_name='pages'
+
+urlpatterns=[
+    path(
+        'crear-autor/',
+        crear_autor,
+        name='crear-autor'
+    ),
+    path(
+        'crear-categoria/',
+        crear_categoria,
+        name='crear-categoria'
+    ),
+    path(
+        'crear-libro/',
+        crear_libro,
+        name='crear-libro'
+    ),
+    path(
+        'autores/',
+        lista_autores,
+        name='lista-autores'
+    ),
+    path(
+        'categorias/',
+        lista_categorias,
+        name='lista-categorias'
+    ),
+    path(
+        'libros/',
+        LibroListView.as_view(),
+        name='lista-libros'
+    ),
+    path(
+        'buscar-libro/',
+        buscar_libro,
+        name='buscar-libro'
+    ),
+    path(
+        'autor/<int:autor_id>/',
+        detalle_autor,
+        name='detalle_autor'
+    ),
+    path(
+        'categoria/<int:categoria_id>/',
+        detalle_categoria,
+        name='detalle_categoria'
+    ),
+    path(
+        'libro/<int:libro_id>/',
+        LibroDetailView.as_view(),
+        name='detalle_libro'
+    ),
+    path(
+        'libro/<int:pk>/editar/',
+        LibroUpdateView.as_view(),
+        name='editar_libro'
+    ),
+    path(
+        'libro/<int:pk>/borrar/',
+        LibroDeleteView.as_view(),
+        name='borrar_libro'
+    ),
+]

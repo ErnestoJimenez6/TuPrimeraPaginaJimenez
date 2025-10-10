@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load widget_tweaks %}
+
+{% block title %}Perfil{% endblock %}
+
+{% block content %}
+    <div class="container mt-5 mb-5">
+        <div class="card mx-auto shadow-lg border-0" style="max-width: 600px;">
+            <div class="card-body">
+                <h2 class="card-title text-center mb-4 text-dark">Mi perfil</h2>
+
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    {% if user.avatar %}
+                        <div class="text-center mb-3">
+                            <img src="{{ user.avatar.url }}" alt="Avatar" class="rounded-circle shadow-sm" width="120" height="120">
+                        </div>
+                    {% endif %}
+
+                    {% for field in form %}
+                        <div class="mb-3">
+                            <label for="{{ field.id_for_label }}" class="form-label fw-bold">{{ field.label }}</label>
+                            {{ field|add_class:"form-control" }}
+                            {% for error in field.errors %}
+                                <div class="text-danger small">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+
+                    <div class="d-flex justify-content-between mt-4">
+                        <a href="{% url 'main:index' %}" class="btn btn-outline-secondary">Volver</a>
+                        <button type="submit" class="btn btn-success">Guardar cambios</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}

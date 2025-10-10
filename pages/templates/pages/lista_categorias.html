@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2 class="text-center mb-4">Categorías</h2>
+    <ul class="list-group">
+        {% for categoria in categorias %}
+            <li class="list-group-item">
+                <a href="{% url 'pages:detalle_categoria' categoria.id %}" class="text-decoration-none">{{ categoria.nombre }}</a>
+            </li>
+        {% empty %}
+            <li class="list-group-item">No hay categoría todavía.</li>
+        {% endfor %}
+    </ul>
+    <div class="text-center mt-3">
+        <a href="{% url 'pages:crear-categoria' %}" class="btn btn-primary">Agregar categoría</a>
+    </div>
+{% endblock %}

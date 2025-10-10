@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2 class="text-center mb-4">Libros</h2>
+    <ul class="list-group">
+        {% for libro in libros %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <div>
+                    <a href="{% url 'pages:detalle_libro' libro.id %}" class="text-decoration-none">{{ libro.titulo }}</a>
+                </div>
+                <div>
+                    <a href="{% url 'pages:editar_libro' libro.id %}" class="btn btn-sm btn-outline-primary me-2">Editar</a>
+                    <a href="{% url 'pages:borrar_libro' libro.id %}" class="btn btn-sm btn-outline-danger">Borrar</a>
+                </div>
+            </li>
+        {% empty %}
+            <li class="list-group-item">No hay libros aún.</li>
+        {% endfor %}
+    </ul>
+    <div class="text-center mt-3">
+        <a href="{% url 'pages:crear-libro' %}" class="btn btn-primary">Agregar libro</a>
+    </div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="card shadow-sm p-4 bg-light">
+        <h2 class="text-center mb-4">Sobre Nosotros</h2>
+        <p class="lead text-center">
+            <strong>Editorial Experimental</strong> es un espacio dedicado a la exploración de la ficción transgresiva, la filosofía contemporánea y las narrativas que desafían los límites de la imaginación.
+        </p>
+        <hr>
+        <p>
+            Fundada con el propósito de dar voz a autores que buscan ir más allá de los géneros tradicionales, nuestra editorial combina arte, tecnología y pensamiento crítico para construir nuevos universos narrativos.
+        </p>
+        <p>
+            Creemos en la literatura como un laboratorio de ideas —un terreno donde lo poético, lo filosófico y lo experimental se entrelazan para crear experiencias únicas.
+        </p>
+        <p>
+            Este sitio fue desarrollado con <strong>Django</strong> como parte de un proyecto académico, integrando las funcionalidades esenciales de un sistema CRUD (crear, leer, actualizar y borrar) y autenticación de usuarios.
+        </p>
+
+        <div class="text-center mt-4">
+            <a href="{% url 'main:index' %}" class="btn btn-dark">Volver al inicio</a>
+        </div>
+    </div>
+{% endblock %}
